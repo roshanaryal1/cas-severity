@@ -17,8 +17,9 @@ instruction from the repository owner overrides both.
 | Task | Command |
 |---|---|
 | Install (Python) | `pip install -r requirements.txt` |
-| Test (Python) | `pytest -q` |
-| Markdown | `npx -y markdownlint-cli "**/*.md" --ignore node_modules` |
+| Fetch data (needs network, about 60 s, cached in `data/raw/`) | `PYTHONPATH=src python -m cas_severity.extract` |
+| Test (needs the fetched data) | `PYTHONPATH=src python -m pytest -q tests` |
+| Full pipeline | See "Run" in `README.md` |
 
 ## Making changes
 
